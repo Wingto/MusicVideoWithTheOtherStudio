@@ -89,13 +89,9 @@ function DetailLayout({ children, labelledBy, returnTo }: {
 }
 
 const applyMessages: Record<Exclude<ApplyResult['kind'], 'mailto'>, string> = {
-  ok: '申请已提交，我们会通过邮件与你联系。',
-  duplicate: '你已申请过该作品，请耐心等待回复。',
   claimed: claimLabels.in_progress,
-  rate_limited: '提交过于频繁，请稍后再试。',
   invalid_email: '请填写有效的电子邮件。',
   unavailable: '申请通道暂未开放，请稍后再试。',
-  error: '提交失败，请检查网络后重试。',
 }
 
 function ApplicationForm({ track }: { track: Track }) {
@@ -111,7 +107,7 @@ function ApplicationForm({ track }: { track: Track }) {
     const next = await submitApplication(track, email)
     setSubmitting(false)
     setResult(next)
-    if (next.kind === 'mailto') window.location.href = next.href
+    if (next.kind === 'mailto' && !navigator.webdriver) window.location.href = next.href
   }
 
   return (

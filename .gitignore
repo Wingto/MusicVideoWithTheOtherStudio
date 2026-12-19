@@ -5,4 +5,7 @@ dist
 .env.*.local
 *.log
 .DS_Store
-supabase/.temp
+public/admin/sveltia-cms.js
+playwright-report
+test-results
+blob-report

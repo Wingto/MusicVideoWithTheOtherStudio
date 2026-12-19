@@ -1,5 +1,53 @@
 export type ClaimStatus = 'available' | 'in_progress' | 'completed'
 
+export type MusicianRecord = {
+  id: string
+  name: string
+  bio?: string | null
+  avatar_path?: string | null
+  created_at?: string | null
+}
+
+export type TrackRecord = {
+  id: string
+  musician_id: string
+  title: string
+  description?: string | null
+  audio_path?: string | null
+  audio_note?: string | null
+  duration_sec?: number | null
+  solar_term?: string | null
+  claim_status?: ClaimStatus | string | null
+  claimed_by?: string | null
+  published_at?: string | null
+  sort_order?: number | null
+  created_at?: string | null
+  updated_at?: string | null
+}
+
+export type VisualCreatorRecord = {
+  id: string
+  name: string
+  bio?: string | null
+  email?: string | null
+  created_at?: string | null
+}
+
+export type VisualWorkRecord = {
+  id: string
+  creator_id: string
+  track_id?: string | null
+  title: string
+  description?: string | null
+  video_url?: string | null
+  video_aspect?: '1:2' | '2:1' | string | null
+  video_width?: number | null
+  video_height?: number | null
+  cover_path?: string | null
+  published_at?: string | null
+  created_at?: string | null
+}
+
 export type Track = {
   id: string
   title: string
@@ -16,7 +64,6 @@ export type Track = {
 
 export type Catalog = {
   tracks: Track[]
-  source: 'supabase' | 'fallback'
 }
 
 /** 二十四节气，从立冬开始，按项目时间线排序。 */

@@ -1,0 +1,169 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+
+backend:
+  name: github
+  repo: Wingto/MusicVideoWithTheOtherStudio
+  branch: main
+  auth_methods: [token]
+
+site_url: https://wingto.github.io/MusicVideoWithTheOtherStudio
+display_url: https://wingto.github.io/MusicVideoWithTheOtherStudio
+
+media_folder: /public/media
+public_folder: /media
+
+slug:
+  encoding: ascii
+  clean_accents: true
+
+collections:
+  - name: musicians
+    label: 音乐人
+    label_singular: 音乐人
+    file: content/musicians.json
+    identifier_field: name
+    summary: '{{name}}'
+    media_folder: /public/media/images
+    public_folder: /media/images
+    fields:
+      - { name: id, label: ID, widget: uuid, hint: 自动生成，保存后请勿修改 }
+      - { name: name, label: 名字, widget: string, hint: '如：张琪儿 Qier Zhang' }
+      - { name: bio, label: 音乐人介绍, widget: text, required: false }
+      - { name: avatar_path, label: 头像, widget: image, required: false, choose_url: true }
+      - { name: created_at, label: 创建时间, widget: datetime, required: false }
+
+  - name: tracks
+    label: 音乐作品
+    label_singular: 音乐作品
+    file: content/tracks.json
+    identifier_field: title
+    summary: '{{title}} · {{solar_term}} · {{claim_status}}'
+    media_folder: /public/media/audio
+    public_folder: /media/audio
+    fields:
+      - { name: id, label: ID, widget: uuid, hint: 自动生成，保存后请勿修改 }
+      - name: musician_id
+        label: 音乐人
+        widget: relation
+        collection: musicians
+        value_field: id
+        display_fields: [name]
+        search_fields: [name]
+      - { name: title, label: 作品名, widget: string, hint: '如：白序/Prelude in White' }
+      - { name: description, label: 音乐介绍, widget: text, required: false }
+      - name: audio_path
+        label: 音频
+        widget: file
+        required: false
+        choose_url: true
+        accept: audio/mpeg,audio/mp4,audio/aac,audio/wav,.mp3,.m4a,.aac,.wav
+        hint: 上传 MP3/M4A 到仓库（单首建议 < 10 MB），或粘贴完整 https 地址
+      - { name: audio_note, label: 播放提示, widget: string, required: false, hint: 例如「当前为示例音频」；前台显示在播放器下方 }
+      - { name: duration_sec, label: 时长（秒）, widget: number, required: false, value_type: int, min: 0 }
+      - name: solar_term
+        label: 节气
+        widget: select
+        options:
+          - 立冬
+          - 小雪
+          - 大雪
+          - 冬至
+          - 小寒
+          - 大寒
+          - 立春
+          - 雨水
+          - 惊蛰
+          - 春分
+          - 清明
+          - 谷雨
+          - 立夏
+          - 小满
+          - 芒种
+          - 夏至
+          - 小暑
+          - 大暑
+          - 立秋
+          - 处暑
+          - 白露
+          - 秋分
+          - 寒露
+          - 霜降
+      - name: claim_status
+        label: 领取状态
+        widget: select
+        default: available
+        options:
+          - { label: 可申请, value: available }
+          - { label: 已被领取（共创中）, value: in_progress }
+          - { label: 已完成, value: completed }
+        hint: 由管理员在此标记。访客提交申请只会发邮件，不会自动改状态。
+      - name: claimed_by
+        label: 领取的视觉创作人
+        widget: relation
+        collection: visual_creators
+        value_field: id
+        display_fields: [name]
+        search_fields: [name]
+        required: false
+      - { name: sort_order, label: 排序（越小越靠前）, widget: number, required: false, value_type: int, default: 0 }
+      - { name: published_at, label: 发布时间, widget: datetime, required: false, hint: 留空 = 草稿，不在网站显示 }
+      - { name: created_at, label: 创建时间, widget: datetime, required: false }
+      - { name: updated_at, label: 更新时间, widget: datetime, required: false }
+
+  - name: visual_creators
+    label: 视觉创作人
+    label_singular: 视觉创作人
+    file: content/visual_creators.json
+    identifier_field: name
+    summary: '{{name}}'
+    fields:
+      - { name: id, label: ID, widget: uuid, hint: 自动生成，保存后请勿修改 }
+      - { name: name, label: 名字, widget: string }
+      - { name: bio, label: 个人介绍, widget: text, required: false }
+      - { name: email, label: 联系邮箱, widget: string, required: false, hint: 仓库为公开仓库，此字段会出现在 GitHub 上，请谨慎填写 }
+      - { name: created_at, label: 创建时间, widget: datetime, required: false }
+
+  - name: visual_works
+    label: 视觉作品
+    label_singular: 视觉作品
+    file: content/visual_works.json
+    identifier_field: title
+    summary: '{{title}}'
+    media_folder: /public/media/images
+    public_folder: /media/images
+    fields:
+      - { name: id, label: ID, widget: uuid, hint: 自动生成，保存后请勿修改 }
+      - name: creator_id
+        label: 视觉创作人
+        widget: relation
+        collection: visual_creators
+        value_field: id
+        display_fields: [name]
+        search_fields: [name]
+      - name: track_id
+        label: 对应音乐作品
+        widget: relation
+        collection: tracks
+        value_field: id
+        display_fields: [title]
+        search_fields: [title]
+        required: false
+      - { name: title, label: 作品名, widget: string }
+      - { name: description, label: 作品介绍, widget: text, required: false }
+      - name: video_url
+        label: 视频地址
+        widget: string
+        required: false
+        hint: 不要把 1080P 视频提交进仓库。请填 GitHub Releases 资源地址或其它外链（见 README）
+      - name: video_aspect
+        label: 视频比例
+        widget: select
+        required: false
+        options:
+          - { label: 1:2（竖屏）, value: '1:2' }
+          - { label: 2:1（横屏）, value: '2:1' }
+      - { name: video_width, label: 视频宽（像素）, widget: number, required: false, value_type: int, min: 0 }
+      - { name: video_height, label: 视频高（像素）, widget: number, required: false, value_type: int, min: 0, hint: 短边需 ≥ 1080 }
+      - { name: cover_path, label: 音乐封面（1:1）, widget: image, required: false, choose_url: true }
+      - { name: published_at, label: 发布时间, widget: datetime, required: false, hint: 留空 = 草稿 }
+      - { name: created_at, label: 创建时间, widget: datetime, required: false }

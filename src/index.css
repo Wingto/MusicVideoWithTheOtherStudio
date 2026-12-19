@@ -1,17 +1,15 @@
-@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500&display=swap');
 @import 'tailwindcss';
 
 @theme {
-  --font-listening: 'AaGuDianKeBenSong:Regular', 'Noto Serif SC', serif;
-  --font-cover: 'Noto Serif SC', 'Songti SC', SimSun, serif;
+  --font-listening: 'Songti SC', 'STSong', 'Noto Serif CJK SC', 'Source Han Serif SC', SimSun, serif;
+  --font-cover: 'Songti SC', 'STSong', 'Noto Serif CJK SC', 'Source Han Serif SC', SimSun, serif;
 }
 
 @layer base {
   html {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    font-family: 'Alibaba PuHuiTi:Regular', 'Noto Sans SC', sans-serif;
+    font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'Microsoft YaHei', sans-serif;
   }
 
   :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {

@@ -1,0 +1,18 @@
+[
+  {
+    "id": "e2b9c4d1-8a70-4f3e-b6c1-9d5a2e8f0b13",
+    "musician_id": "7c8e2a14-6f3b-4d91-9a2e-0c4b8f1d2e57",
+    "title": "白序/Prelude in White",
+    "description": "《白序》是一首融合极简主义与古典风格的作品。音乐试图构想一个在白色中展开的世界：白色并非空无，而是万物尚未显现的颜色，蕴藏着尚未苏醒的生命。作品以克制、清透的音乐语言，描绘冬日初序时天地渐远、万物闭藏的自然意境，在静谧与留白之间，聆听雪意初生的诗意。",
+    "audio_path": "/assets/listening-demo.mp3",
+    "audio_note": "当前播放源为示例音频，非《白序》原曲",
+    "duration_sec": 90,
+    "solar_term": "小寒",
+    "claim_status": "available",
+    "claimed_by": "",
+    "published_at": "2026-12-01T00:00:00.000Z",
+    "sort_order": 1,
+    "created_at": "2026-12-01T00:00:00.000Z",
+    "updated_at": "2026-12-01T00:00:00.000Z"
+  }
+]
