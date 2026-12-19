@@ -1,0 +1,11 @@
+node_modules
+dist
+.env
+.env.local
+.env.*.local
+*.log
+.DS_Store
+public/admin/sveltia-cms.js
+playwright-report
+test-results
+blob-report
