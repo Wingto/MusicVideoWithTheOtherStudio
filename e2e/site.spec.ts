@@ -1,6 +1,27 @@
 import { expect, test } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 
+test('footer studio logo is on welcome, listen, and artist', async ({ page }) => {
+  async function expectFooterLogo() {
+    const logo = page.locator('img[alt="THE OTHER·STUDIO"]').filter({ visible: true })
+    await expect(logo).toHaveCount(1)
+    await expect(logo).toHaveAttribute('src', /6d12a5cc7393aa3a\.png/)
+    await expect(logo).toHaveJSProperty('naturalWidth', 125)
+    await expect(logo).toHaveJSProperty('naturalHeight', 73)
+  }
+
+  await page.goto('/')
+  await expectFooterLogo()
+
+  await page.goto('/#listen')
+  await expect(page.getByRole('heading', { name: '试听曲目' })).toBeAttached()
+  await expectFooterLogo()
+
+  await page.goto('/#artist')
+  await expect(page.getByRole('heading', { name: '白序/Prelude in White' })).toBeVisible()
+  await expectFooterLogo()
+})
+
 test('welcome → listen → apply via mailto', async ({ page }) => {
   await page.goto('/')
   await expect(page.getByRole('link', { name: '进入试听' })).toBeVisible()
