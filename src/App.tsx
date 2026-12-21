@@ -49,21 +49,25 @@ const claimLabels: Record<Exclude<ClaimStatus, 'available'>, string> = {
   completed: '该作品已完成共创，请另选作品',
 }
 
-function ReturnLogo({ to }: { to: 'welcome' | 'listen' }) {
+function ReturnLogo({ to }: { to?: 'welcome' | 'listen' }) {
+  const image = (
+    <Artwork
+      src={listeningArtwork}
+      label="THE OTHER·STUDIO"
+      className="pointer-events-none mx-auto block h-[73px] w-[125px]"
+    />
+  )
+
   return (
     <div className="relative h-[73px] overflow-hidden">
-      <div aria-hidden="true">
-        <Artwork
-          src={listeningArtwork}
-          label="THE OTHER·STUDIO"
-          className="pointer-events-none absolute top-[-870.2%] left-[calc(50%-0.5px)] h-[1041.78%] w-[569px] max-w-none -translate-x-1/2"
+      {to ? <div aria-hidden="true">{image}</div> : image}
+      {to ? (
+        <a
+          href={`#${to}`}
+          aria-label={`THE OTHER·STUDIO：${to === 'welcome' ? '返回首页' : '返回试听页'}`}
+          className="absolute inset-y-0 left-1/2 w-full max-w-[288px] -translate-x-1/2 rounded-md focus-visible:outline-offset-[-3px]"
         />
-      </div>
-      <a
-        href={`#${to}`}
-        aria-label={`THE OTHER·STUDIO：${to === 'welcome' ? '返回首页' : '返回试听页'}`}
-        className="absolute inset-y-0 left-1/2 w-full max-w-[288px] -translate-x-1/2 rounded-md focus-visible:outline-offset-[-3px]"
-      />
+      ) : null}
     </div>
   )
 }
@@ -447,7 +451,7 @@ export default function App() {
       ) : (
         <section
           aria-label="参源社 × 他者间「节气声事」"
-          className="flex min-h-dvh flex-col items-center bg-[#d1df7e] px-4 pt-(--cover-top) pb-12"
+          className="flex min-h-dvh flex-col items-center bg-[#d1df7e] px-4 pt-(--cover-top) pb-[max(24px,env(safe-area-inset-bottom))]"
         >
           <div className="relative aspect-[351/432] w-(--cover-art-width) max-w-full overflow-hidden">
             <Artwork
@@ -463,6 +467,9 @@ export default function App() {
           >
             <span>进入试听</span>
           </a>
+          <div className="mt-auto w-full">
+            <ReturnLogo />
+          </div>
         </section>
       )}
       {view === 'artist' && selectedTrack && (
